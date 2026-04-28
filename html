@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competição do Boa Noite 🌜⭐🌑</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:Montserrat,sans-serif;
+background:linear-gradient(180deg,#050505,#0c0c0c,#111);
+color:#fff;
+overflow-x:hidden;
+text-align:center;
+padding:20px;
+}
+
+h1,h2{
+font-family:Cinzel,serif;
+color:#d4af37;
+margin-bottom:15px;
+}
+
+p{line-height:1.7;}
+
+.box{
+max-width:800px;
+margin:auto;
+margin-top:30px;
+padding:25px;
+border-radius:25px;
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(212,175,55,0.25);
+box-shadow:0 0 30px rgba(212,175,55,0.08);
+animation:fade 1s ease;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:14px;
+background:#d4af37;
+color:#000;
+font-weight:700;
+cursor:pointer;
+margin:8px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #d4af37;
+}
+
+input{
+padding:12px;
+width:80%;
+max-width:320px;
+border:none;
+border-radius:12px;
+text-align:center;
+margin-top:15px;
+font-size:16px;
+}
+
+.hidden{display:none;}
+
+.points{
+font-size:22px;
+color:#ffd700;
+margin-bottom:20px;
+}
+
+.final-love{
+font-size:34px;
+font-family:Great Vibes,cursive;
+line-height:1.7;
+color:#ffd700;
+}
+
+.fall{
+position:fixed;
+top:-50px;
+animation:fall linear infinite;
+font-size:22px;
+pointer-events:none;
+opacity:.8;
+}
+
+#gameBoard{
+display:grid;
+grid-template-columns:repeat(4,80px);
+gap:10px;
+justify-content:center;
+margin-top:20px;
+}
+
+.card{
+width:80px;
+height:80px;
+background:#d4af37;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:34px;
+cursor:pointer;
+color:transparent;
+user-select:none;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);}
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="inicio">
+<h1>🌜⭐🌑 Competição do Boa Noite</h1>
+<p>Hoje não vim competir... vim te lembrar quem venceu meu coração.</p>
+<button onclick="irEnigma()">Entrar</button>
+</div>
+
+<div class="box hidden" id="enigma">
+<h2>Enigma Real 👑</h2>
+<p>
+O que é, o que é?<br><br>
+Te ama muito, mas nem sempre pode estar ao seu lado.<br>
+Faz tudo por você, mas nem sempre é reconhecido.<br>
+Te protege, mas nem sempre consegue se proteger.<br><br>
+<b>Dica:</b> começa com G
+</p>
+
+<input id="resposta1" placeholder="Sua resposta">
+<br>
+<button onclick="verEnigma()">Responder</button>
+</div>
+
+<div class="box hidden" id="quiz">
+<h2>Quiz do Nosso Namoro 🌙</h2>
+<div class="points">Pontos: <span id="pts">0</span></div>
+<div id="perguntas"></div>
+</div>
+
+<!-- NOVO JOGO -->
+<div class="box hidden" id="memoria">
+<h2>Jogo da Memória 💛</h2>
+<p>Encontre todos os pares para desbloquear a carta secreta 😏</p>
+<div id="gameBoard"></div>
+<button onclick="reiniciarMemoria()">Reiniciar</button>
+</div>
+
+<div class="box hidden" id="senhaCarta">
+<h2>Carta Digital 💌</h2>
+<p>Senha da foto do batom:</p>
+<p><b>DD/MM/AAAA</b></p>
+
+<input id="senha2" placeholder="Digite a senha">
+<br>
+<button onclick="verCarta()">Abrir Carta</button>
+</div>
+
+<div class="box hidden" id="carta">
+<h2>Para Marina 💛</h2>
+
+<p style="white-space:pre-line;text-align:left;">
+Marina…
+razão do meu viver,
+minha alegria eterna,
+a garota dos meus sonhos.
+
+Aquela que entrou na minha vida
+sem pedir licença,
+e virou exatamente
+a parte que eu mais teria medo de perder.
+
+Nesses dois meses… quase três,
+eu ainda não consigo entender
+como existem pessoas
+capazes de falar mal de você.
+
+Porque uma garota como você
+não é difícil de encontrar…
+é impossível.
+
+Na verdade, eu entendi:
+falam por inveja.
+
+Porque você me salvou.
+
+Me tirou de uma solidão enorme,
+de noites em claro,
+de um lugar escuro.
+
+Primeiro dia de aula...
+eu não vi só uma garota.
+
+Eu vi uma história.
+Eu vi um futuro.
+
+Hoje eu sei:
+você é a mulher da minha vida.
+
+Obrigado por tudo.
+Eu te amo muito.
+</p>
+
+<button onclick="paginaFinal()">Última Página</button>
+</div>
+
+<div class="box hidden" id="fim">
+<div class="final-love">
+TE AMO MARINA ❤️<br>
+TE AMO MARINA ❤️<br>
+TE AMO MARINA ❤️<br>
+TE AMO MARINA ❤️<br>
+TE AMO MARINA ❤️<br>
+TE AMO MARINA ❤️
+</div>
+</div>
+
+<script>
+/* emojis caindo */
+let emojis=["🌙","⭐","💛","🌑"];
+for(let i=0;i<30;i++){
+let e=document.createElement("div");
+e.className="fall";
+e.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+"%";
+e.style.animationDuration=(4+Math.random()*6)+"s";
+e.style.fontSize=(18+Math.random()*18)+"px";
+e.style.animationDelay=Math.random()*5+"s";
+document.body.appendChild(e);
+}
+
+function trocar(a,b){
+document.getElementById(a).classList.add("hidden");
+document.getElementById(b).classList.remove("hidden");
+}
+
+function irEnigma(){trocar("inicio","enigma");}
+
+function verEnigma(){
+let r=document.getElementById("resposta1").value.toLowerCase().trim();
+if(r=="gabriel"){
+trocar("enigma","quiz");
+mostrar();
+}else{
+alert("Errou? pensa em quem te ama 😏");
+}
+}
+
+let pontos=0;
+let atual=0;
+
+const quiz=[
+["1️⃣ Onde foi a primeira vez que nos vimos?",["Rua","Igreja","Escola","Shopping"],1],
+["2️⃣ Porque tivemos a primeira briga?",["Jogo de futebol","Uma foto","Menina","Família"],1],
+["3️⃣ Qual foi a frase que você mais falou nos primeiros meses? Dica: Você ... .....",["Você me ama","Você não existe","Você sumiu","Você linda"],1]
+];
+
+function mostrar(){
+if(atual>=quiz.length){
+trocar("quiz","memoria");
+iniciarMemoria();
+return;
+}
+
+let q=quiz[atual];
+let html="<h2>"+q[0]+"</h2><br>";
+
+for(let i=0;i<q[1].length;i++){
+html+=`<button onclick="resp(${i})">${q[1][i]}</button><br>`;
+}
+
+document.getElementById("perguntas").innerHTML=html;
+}
+
+function resp(i){
+if(i==quiz[atual][2]){
+pontos++;
+document.getElementById("pts").innerText=pontos;
+alert("Acertou ❤️");
+}else{
+alert("Você errou? vamos conversar mocinha 😏");
+}
+atual++;
+mostrar();
+}
+
+/* JOGO MEMÓRIA */
+let emojisMemoria=["❤️","🔥","🥰","💓","💝"];
+let cartas=[...emojisMemoria,...emojisMemoria];
+let primeira=null;
+let segunda=null;
+let bloqueio=false;
+let pares=0;
+
+function embaralhar(arr){
+return arr.sort(()=>Math.random()-0.5);
+}
+
+function iniciarMemoria(){
+pares=0;
+primeira=null;
+segunda=null;
+bloqueio=false;
+
+let board=document.getElementById("gameBoard");
+board.innerHTML="";
+
+embaralhar(cartas).forEach((emoji)=>{
+let card=document.createElement("div");
+card.className="card";
+card.dataset.valor=emoji;
+card.innerHTML=emoji;
+card.onclick=()=>virarCarta(card);
+board.appendChild(card);
+});
+}
+
+function virarCarta(card){
+
+if(bloqueio) return;
+if(card===primeira) return;
+if(card.style.color=="black") return;
+
+card.style.color="black";
+
+if(!primeira){
+primeira=card;
+return;
+}
+
+segunda=card;
+bloqueio=true;
+
+if(primeira.dataset.valor===segunda.dataset.valor){
+
+pares++;
+primeira=null;
+segunda=null;
+bloqueio=false;
+
+if(pares===5){
+setTimeout(()=>{
+alert("Carta desbloqueada 💌");
+trocar("memoria","senhaCarta");
+},700);
+}
+
+}else{
+
+setTimeout(()=>{
+primeira.style.color="transparent";
+segunda.style.color="transparent";
+primeira=null;
+segunda=null;
+bloqueio=false;
+},900);
+
+}
+}
+
+function reiniciarMemoria(){
+iniciarMemoria();
+}
+
+function verCarta(){
+let s=document.getElementById("senha2").value.trim();
+
+if(s=="16/02/2026"){
+trocar("senhaCarta","carta");
+}else{
+alert("Senha incorreta 😏");
+}
+}
+
+function paginaFinal(){
+trocar("carta","fim");
+}
+</script>
+
+</body>
+  </html>
